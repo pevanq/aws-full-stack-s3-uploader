@@ -1,0 +1,38 @@
+# Terraform
+.terraform/
+terraform.tfstate
+terraform.tfstate.*
+.terraform.tfstate.lock.info
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+
+# Local overrides
+*.tfvars
+*.tfvars.json
+
+# Environment files
+.env
+.env.*
+
+# Local backend config
+backend.tf
+
+# Lambda build artifacts
+terraform/lambda_zip/
+
+# Frontend / Node
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# macOS
+.DS_Store
