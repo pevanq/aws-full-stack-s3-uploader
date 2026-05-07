@@ -1,0 +1,35 @@
+name: OIDC test
+
+# 允許手動觸發工作流程
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: Who to greet?
+        default: Evan
+
+# 使用 JWT 取得 OIDC token
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  oidc-test:
+    name: A simple OIDC test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # AWS 官方的 Action 會透過 OIDC 取得暫時性的權限
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          # 使用剛剛建立的 IAM Role
+          role-to-assume: arn:aws:iam::027060312592:role/evan-test-admin
+          aws-region: ap-northeast-1
+
+      # 試試看能否列出所有 S3 儲存桶
+      - name: List S3 buckets
+        run: |
+          aws s3 ls
